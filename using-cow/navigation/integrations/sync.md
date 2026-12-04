@@ -6,6 +6,8 @@ description: Follow each integration's sync, queue a new one, and read the sync 
 
 The **Sync Status** page shows where each integration's sync has got to, and lists the log entries recorded while syncing. Open it with **Sync Status** on the [integrations](./ "mention") page. **← Back to Integrations** returns you there.
 
+COW syncs every enabled integration automatically, about once every 24 hours after its last sync finished. Use **Sync** to start one sooner. See [Does COW sync automatically?](../../../troubleshooting/faq.md#does-cow-sync-automatically).
+
 ## Actions
 
 | Action  | Description                                                                                                                                                                                  |
@@ -40,7 +42,7 @@ The status chip on each card shows one of these:
 Any other status is shown as written, for example `Processing devices` or `Looking up warranty` while a sync runs.
 
 {% hint style="warning" %}
-After three failed syncs in a row, the card shows **Disabled**. Fix the cause shown in the **Sync Logs** table, then use **Sync** to queue a new sync, or save the integration again from its settings screen.
+After three failed syncs in a row, the card shows **Disabled** and COW stops syncing the integration automatically. Fix the cause shown in the **Sync Logs** table, then use **Sync** to queue a new sync, or save the integration again from its settings screen.
 {% endhint %}
 
 ## Table Details

@@ -46,10 +46,26 @@ Note: Devices already synced will not be re-imported unless modified.
 * If a new sync is triggered while one is already running, it will be **queued** and executed afterward.
 * This avoids unnecessary load and helps preserve data integrity.
 
-## How often are devices checked?
+## Does COW sync automatically?
 
-* Devices are checked when a sync runs. Click **Sync Devices** on the **Devices** page to start one at any time.
-* To check a single device straight away, select **Get Warranty** on its row in the **Devices** table.
+Yes. COW syncs every enabled integration on its own, about once every 24 hours. An automatic sync runs the same steps as **Sync Devices**: it reads your devices from the integration, looks up their warranties, and writes the results back to your PSA when write-back is on.
+
+* A newly saved integration starts its first sync within a few minutes.
+* The 24 hours count from when the last sync finished, not when it started. If your first sync finished today, the next one starts about 24 hours after it finished.
+* The schedule is the same on every tier and cannot be changed. To sync sooner, click **Sync Devices** on the [devices](../using-cow/navigation/devices/ "mention") page, or **Sync** on the [sync.md](../using-cow/navigation/integrations/sync.md "mention") page.
+* An integration with **Enable Integration** off is not synced automatically.
+
+### When a sync fails
+
+COW tries again 2 hours after the first failure, then 4 hours after the second. After three failed syncs in a row, the integration shows **Disabled** on the [sync.md](../using-cow/navigation/integrations/sync.md "mention") page and stops syncing automatically. Fix the cause shown in the **Sync Logs** table, then start a sync yourself. Automatic syncs resume once a sync completes.
+
+A sync that stays on one stage for more than an hour is stopped and counts as a failure, with a status such as `Failed - Timed out at Warranty Lookup`. This can happen on the first sync of a large number of devices.
+
+## How often are warranties checked again?
+
+A sync looks up warranties for new devices and devices that have never had a lookup, and for devices whose record in COW has not changed for 30 days. A device that already has warranty data is checked again about once a month, not on every sync.
+
+To check a single device straight away, select **Get Warranty** on its row in the **Devices** table.
 
 ## Are lookups rate-limited?
 
